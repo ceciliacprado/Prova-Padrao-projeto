@@ -1,0 +1,24 @@
+# QUESTÃO 3 – Sistema de Controle de Estados da Usina Nuclear
+
+## ✔ Padrão de Projeto Utilizado: STATE
+
+O sistema da usina exige múltiplos estados operacionais, onde cada um possui regras, transições e validações específicas. Como o comportamento do sistema muda *de acordo com o estado atual*, o padrão **State** é o mais adequado.
+
+### 🔗 Justificativa técnica
+| Requisito | Como o padrão State resolve |
+|----------|-----------------------------|
+| Comportamentos dependem do estado | Cada estado possui sua própria classe |
+| Transições unidirecionais e bidirecionais | Estados decidem quando mudar para outro |
+| Regras complexas de temperatura, radiação e pressão | Implementadas isoladamente por estado |
+| Evitar transições proibidas | Estados controlam logicamente suas próprias mudanças |
+| Emergência somente após alerta vermelho | Regra codificada exclusivamente na classe `AlertaVermelho` |
+| Modo manutenção sobrescreve estados | O contexto muda para `ModoManutencao` sem alterar os estados normais |
+
+### 🎯 Benefícios da solução
+- Baixo acoplamento
+- Fácil manutenção e extensão (novos estados podem ser adicionados sem alterar os existentes)
+- Segue SOLID — especialmente Open/Closed
+- Segurança operacional garantida sem transições perigosas
+
+### 🚨 Conclusão
+O padrão **State** foi escolhido porque uma máquina de estados complexa com regras rígidas de transição é melhor representada como **objetos de estado especializados**, permitindo clareza, segurança operacional e alta manutenibilidade.

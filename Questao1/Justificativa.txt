@@ -1,0 +1,21 @@
+Justificativa da escolha do padrão Strategy
+O problema descreve a necessidade de utilizar múltiplos algoritmos de risco (Value at Risk, Expected Shortfall e Stress Testing), e possibilitar a troca entre eles em tempo de execução, sem que o cliente conheça detalhes de implementação interna. Além disso, é necessário que todos compartilhem um contexto financeiro complexo.
+
+Esses requisitos correspondem diretamente ao padrão de projeto Strategy, pois:
+
+Necessidade do problema	Solução pelo Strategy
+Algoritmos intercambiáveis	Cada algoritmo vira uma classe concreta que implementa uma interface comum
+Troca dinâmica de algoritmos	O contexto recebe a estratégia e pode alterá‑la em runtime
+Cliente sem acoplamento às implementações	O cliente trabalha com uma abstração (interface), não com classes concretas
+Expansão futura sem mudança no código existente	Basta criar novas estratégias sem alterar as já existentes
+
+Benefícios alcançados
+Alta flexibilidade para troca de algoritmos conforme regras de negócio.
+Eliminação de condicionais extensas (if / else / switch) para cada cálculo de risco.
+Facilidade de extensão — futuras métricas de risco podem ser adicionadas sem quebrar o sistema.
+
+Relação com princípios SOLID
+Princípio SOLID	Aplicação no projeto
+SRP – Responsabilidade Única	Cada classe de algoritmo faz apenas um tipo de cálculo
+OCP – Aberto/Fechado	É possível adicionar novos algoritmos sem alterar os existentes
+DIP – Inversão de Dependência	O contexto depende da interface, não das implementações

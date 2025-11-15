@@ -1,0 +1,32 @@
+# QUESTÃO 4 — Validação de Documentos Fiscais (Chain of Responsibility + Circuit Breaker + Rollback)
+
+## Padrões utilizados
+- **Chain of Responsibility**: cada validador implementa um nó da cadeia; a execução percorre os validadores na ordem definida.
+- **Circuit Breaker**: mecanismo simples que interrompe a cadeia após N falhas consecutivas.
+- **Command/Transactional behavior** (não formalizado como pattern separado aqui): suportamos rollback para validadores que modificam o estado (DatabaseValidator).
+
+## Por que Chain of Responsibility?
+O problema pede uma cadeia de validadores sequenciais, com possibilidade de pular validadores e de interromper a execução em caso de falhas — exatamente o cenário clássico do padrão Chain of Responsibility. A implementação traz extensões práticas exigidas pela questão:
+- **Validações condicionais**: `ValidationResult` permite sinalizar `skipNext`.
+- **Circuit breaker**: `CircuitBreaker` interrompe a execução após threshold de falhas (3).
+- **Rollback**: validadores que modificam o documento implementam `rollback()` e são registrados pelo `ChainController` para reversão se acontecerem falhas posteriores.
+- **Timeout individual**: cada validador executa sua tarefa com `Future.get(timeout)` para garantir timeout.
+
+## Requisitos da questão atendidos
+- **Validadores 3 e 5 executam somente se anteriores passarem** — a sequência e retorno de `fail` garante isso.
+- **Validador 4 faz rollback se validações subsequentes falharem** — `DatabaseValidator` marca o documento como inserido e implementa `rollback()`; `ChainController` chamará rollback em caso de falha.
+- **Circuit breaker após 3 falhas** — implementado em `CircuitBreaker`.
+- **Timeout individual** — cada validador recebe `timeoutMillis` e a `AbstractValidator` aplica o timeout.
+
+## SOLID
+- **SRP**: cada validador tem responsabilidade única.
+- **OCP**: novos validadores podem ser adicionados sem alterar a infraestrutura.
+- **DIP**: `ChainController` depende da abstração `Validator`.
+- **LSP**: validadores seguem contrato esperado pela cadeia.
+- **ISP**: a interface `Validator` é enxuta; rollback é um método opcional.
+
+## Como compilar e executar
+- Salve todos os `.java` no mesmo diretório (pasta `Questao4`) e rode:
+```bash
+javac *.java
+java Questao4.Main

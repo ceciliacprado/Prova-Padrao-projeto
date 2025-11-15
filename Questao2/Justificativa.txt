@@ -1,0 +1,20 @@
+# QUESTÃO 2 – Integração com Sistema Bancário Legado
+
+## ✔ Padrão de Projeto Utilizado: ADAPTER
+
+A solução adota o padrão **Adapter** porque o sistema moderno utiliza a interface `ProcessadorTransacoes`, enquanto o sistema bancário legado trabalha com métodos incompatíveis e estruturas antigas, como `processarTransacao(HashMap<String, Object>)`.  
+Ao invés de modificar o sistema legado (que não pode ser alterado), o Adapter converte chamadas da interface moderna para o formato esperado pelo legado.
+
+### 🔗 Justificativa do uso do Adapter
+| Requisito | Como o Adapter resolve |
+|----------|------------------------|
+| Conectar interfaces incompatíveis | Traduz chamada moderna → formato do legado |
+| Bidirecionalidade | Converte resposta do legado → modelo moderno |
+| Campos obrigatórios inexistentes no modelo moderno | O Adapter adiciona valores fixos quando necessário |
+| Tratamento da moeda | Converte USD/EUR/BRL para códigos (1/2/3) conforme exigência do legado |
+| Não alterar o legado | Apenas encapsula e mapeia chamadas |
+
+### 🧠 Conclusão
+O padrão Adapter foi escolhido porque **possibilita a comunicação entre dois sistemas com interfaces incompatíveis**, sem alterar o sistema legado nem a interface moderna, garantindo baixo acoplamento e manutenção simplificada.
+
+
